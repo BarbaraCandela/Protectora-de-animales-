@@ -2,4 +2,5 @@
 <p>Bienvenida al sistema de la protectora.</p>
 {% if puede_crear_cuenta %}
     <p><a href="{% url 'crear_cuenta' %}">Crear cuenta</a></p>
+    <p><a href="{% url 'consultar_cuentas' %}">Consultar cuentas</a></p>
 {% endif %}

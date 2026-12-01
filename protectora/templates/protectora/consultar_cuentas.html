@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cuentas del personal</title>
+</head>
+<body>
+    <h1>Cuentas del personal</h1>
+
+   {% if perfiles %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Usuario</th>
+                <th>Perfil</th>
+                <th>Estado</th>
+                <th>Ficha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for perfil in perfiles %}
+                <tr>
+                    <td>{{ perfil.usuario.first_name }} {{ perfil.usuario.last_name }}</td>
+                    <td>{{ perfil.usuario.username }}</td>
+                    <td>{{ perfil.get_rol_display }}</td>
+                    <td>
+                        <a href="{% url 'detalle_cuenta' perfil.id %}">Ver ficha</a>
+                    </td>
+                    <td>
+                        {% if perfil.usuario.is_active %}
+                            Activa
+                        {% else %}
+                            Inactiva
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No hay cuentas registradas.</p>
+{% endif %}

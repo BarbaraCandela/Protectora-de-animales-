@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
 from .forms import CrearCuentaForm
@@ -76,3 +76,13 @@ def crear_cuenta(request):
         form = CrearCuentaForm()
 
     return render(request, "protectora/crear_cuenta.html", {"form": form})
+
+@user_passes_test(es_administrador, login_url="pagina_inicial")
+def consultar_cuentas(request):
+    perfiles = Perfil.objects.select_related("usuario").all()
+    return render(request, "protectora/consultar_cuentas.html", {"perfiles": perfiles})
+
+@user_passes_test(es_administrador, login_url="pagina_inicial")
+def detalle_cuenta(request, perfil_id):
+    perfil = get_object_or_404(Perfil, id=perfil_id)
+    return render(request, "protectora/detalle_cuenta.html", {"perfil": perfil})
