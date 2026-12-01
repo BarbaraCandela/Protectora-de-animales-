@@ -1,7 +1,33 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
+from .forms import CrearCuentaForm
+from django.contrib.auth import get_user_model
+import secrets
+from .models import Perfil
+from django.contrib.auth.decorators import user_passes_test
 
+Usuario = get_user_model()
+
+def generar_nombre_usuario(nombre, apellidos):
+    palabras = f"{nombre} {apellidos}".split()
+    iniciales = ''.join(palabra[0] for palabra in palabras).upper()
+    numero = 1
+    nombre_usuario = f"{iniciales}{numero}"
+    while Usuario.objects.filter(username=nombre_usuario).exists():
+        numero += 1
+        nombre_usuario = f"{iniciales}{numero}"
+    return nombre_usuario
+
+def generar_contrasena():
+    return secrets.token_urlsafe(12)  
+
+def es_administrador(usuario):
+    return usuario.is_authenticated and (
+        usuario.is_superuser or ( hasattr(usuario, "perfil")
+            and usuario.perfil.rol == Perfil.Rol.ADMINISTRADOR
+        )
+    )
 def pagina_inicial(request):
     if request.method == "POST":
         username = request.POST.get("username")
@@ -15,4 +41,38 @@ def pagina_inicial(request):
     return render(request,'protectora/login.html') 
 @login_required(login_url='pagina_inicial')
 def pagina_protegida(request):
-    return render(request, "protectora/pagina_inicial.html")
+    puede_crear_cuenta = es_administrador(request.user)
+    return render(request, "protectora/pagina_inicial.html", {"puede_crear_cuenta": puede_crear_cuenta})
+
+@user_passes_test(es_administrador, login_url="pagina_inicial")
+def crear_cuenta(request):
+    if request.method == "POST":
+        form = CrearCuentaForm(request.POST)
+        if form.is_valid():
+            datos = form.cleaned_data
+            nombre_usuario = generar_nombre_usuario(
+                datos["nombre"],
+                datos["apellidos"]
+            )
+            contrasena_inicial = generar_contrasena()
+            usuario = Usuario.objects.create_user(
+                username=nombre_usuario,
+                password=contrasena_inicial,
+                first_name=datos["nombre"],
+                last_name=datos["apellidos"],
+            )
+            Perfil.objects.create(
+                usuario=usuario,
+                rol=datos["rol"],
+                dni=datos["dni"],
+            )
+            return render(request, "protectora/cuenta_creada.html", {
+                "nombre": datos["nombre"],
+                "apellidos": datos["apellidos"],
+                "nombre_usuario": nombre_usuario,
+                "contrasena_inicial": contrasena_inicial
+            })
+    else:
+        form = CrearCuentaForm()
+
+    return render(request, "protectora/crear_cuenta.html", {"form": form})

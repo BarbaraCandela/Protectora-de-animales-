@@ -1,2 +1,5 @@
 <h1>Has iniciado sesión</h1>
 <p>Bienvenida al sistema de la protectora.</p>
+{% if puede_crear_cuenta %}
+    <p><a href="{% url 'crear_cuenta' %}">Crear cuenta</a></p>
+{% endif %}
