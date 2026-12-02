@@ -7,6 +7,7 @@ import secrets
 from .models import Perfil
 from django.contrib.auth.decorators import user_passes_test
 from django.contrib import messages
+from django.views.decorators.http import require_POST
 
 Usuario = get_user_model()
 
@@ -115,3 +116,13 @@ def actualizar_cuenta(request, perfil_id):
         form = ActualizarCuentaForm(perfil=perfil)
 
     return render(request, "protectora/actualizar_cuenta.html", {"form": form, "perfil": perfil})
+
+@user_passes_test(es_administrador, login_url="pagina_inicial")
+@require_POST
+def dar_baja_cuenta(request, perfil_id):
+    perfil = get_object_or_404(Perfil, id=perfil_id)
+    usuario = perfil.usuario
+    usuario.is_active = False
+    usuario.save()
+    messages.success(request, f"La cuenta de {usuario.username} ha sido dada de baja.")
+    return redirect("detalle_cuenta", perfil_id=perfil.id)

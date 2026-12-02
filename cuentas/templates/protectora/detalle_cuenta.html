@@ -21,5 +21,13 @@
         {% else %}
             Inactiva
         {% endif %}
+    </p>
+        {% if perfil.usuario.is_active %}
+            <form method="post" action="{% url 'dar_baja_cuenta' perfil.id %}">
+                {% csrf_token %}
+                <button type="submit">Dar de baja cuenta</button>
+            </form>
+        {% endif %}
+    
 </body>
 </html>
