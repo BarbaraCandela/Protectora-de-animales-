@@ -1,11 +1,12 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
-from .forms import CrearCuentaForm
+from .forms import CrearCuentaForm, ActualizarCuentaForm
 from django.contrib.auth import get_user_model
 import secrets
 from .models import Perfil
 from django.contrib.auth.decorators import user_passes_test
+from django.contrib import messages
 
 Usuario = get_user_model()
 
@@ -39,6 +40,7 @@ def pagina_inicial(request):
         else:
             return render(request,'protectora/login.html', {"error": "Credenciales inválidas"})
     return render(request,'protectora/login.html') 
+
 @login_required(login_url='pagina_inicial')
 def pagina_protegida(request):
     puede_crear_cuenta = es_administrador(request.user)
@@ -86,3 +88,30 @@ def consultar_cuentas(request):
 def detalle_cuenta(request, perfil_id):
     perfil = get_object_or_404(Perfil, id=perfil_id)
     return render(request, "protectora/detalle_cuenta.html", {"perfil": perfil})
+
+@user_passes_test(es_administrador, login_url="pagina_inicial")
+def actualizar_cuenta(request, perfil_id):
+    perfil = get_object_or_404(Perfil, id=perfil_id)
+    if request.method == "POST":
+        form = ActualizarCuentaForm(request.POST, perfil=perfil)
+        if form.is_valid():
+            datos = form.cleaned_data
+            usuario = perfil.usuario
+            usuario.first_name = datos["nombre"]
+            usuario.last_name = datos["apellidos"]
+            usuario.username = datos["username"]
+            if datos["restablecer_contrasena"]:
+                nueva_contrasena = generar_contrasena()
+                usuario.set_password(nueva_contrasena)
+            usuario.save()
+            perfil.dni = datos["dni"]
+            perfil.rol = datos["rol"]
+            perfil.save()
+            
+            if datos["restablecer_contrasena"]:
+                messages.success(request, f"Contraseña restablecida a: {nueva_contrasena}")
+            return redirect("detalle_cuenta", perfil_id=perfil.id)
+    else:
+        form = ActualizarCuentaForm(perfil=perfil)
+
+    return render(request, "protectora/actualizar_cuenta.html", {"form": form, "perfil": perfil})

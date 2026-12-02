@@ -16,6 +16,7 @@
                 <th>Perfil</th>
                 <th>Estado</th>
                 <th>Ficha</th>
+                <th>Actualizar cuenta</th>
             </tr>
         </thead>
         <tbody>
@@ -26,6 +27,9 @@
                     <td>{{ perfil.get_rol_display }}</td>
                     <td>
                         <a href="{% url 'detalle_cuenta' perfil.id %}">Ver ficha</a>
+                    </td>
+                    <td>
+                        <a href="{% url 'actualizar_cuenta' perfil.id %}">Actualizar</a>
                     </td>
                     <td>
                         {% if perfil.usuario.is_active %}

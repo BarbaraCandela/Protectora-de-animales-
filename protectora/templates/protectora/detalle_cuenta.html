@@ -6,9 +6,14 @@
 </head>
 <body>
     <h1>Ficha de cuenta</h1>
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
     <p><strong>Nombre:</strong> {{ perfil.usuario.first_name }} {{ perfil.usuario.last_name }}</p>
     <p><strong>Usuario:</strong> {{ perfil.usuario.username }}</p>
-    <p></p><strong>Dni:</strong> {{ perfil.dni }}</p>
+    <p><strong>Dni:</strong> {{ perfil.dni }}</p>
     <p><strong>Perfil:</strong> {{ perfil.get_rol_display }}</p>
     <p><strong>Estado:</strong> 
         {% if perfil.usuario.is_active %}
