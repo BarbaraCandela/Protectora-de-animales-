@@ -4,6 +4,8 @@ from django.contrib.auth.decorators import user_passes_test
 from cuentas.views import es_administrador
 from .models import DatosProtectora
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+
 
 
 @user_passes_test(es_administrador, login_url='pagina_inicial')
@@ -28,3 +30,7 @@ def crear_datos_protectora(request):
     
     return render(request, 'datos_protectora/crear_datos_protectora.html', {'form': form})
 
+@login_required(login_url='pagina_inicial')
+def consultar_datos_protectora(request):
+    protectora = DatosProtectora.objects.first()
+    return render(request, "datos_protectora/consultar_datos_protectora.html", {"protectora": protectora})

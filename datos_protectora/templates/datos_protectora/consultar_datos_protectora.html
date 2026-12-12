@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ficha de datos de la protectora</title>
+</head>
+<body>
+    {% if protectora %}
+        <h1>Ficha de datos de la protectora</h1>
+        <p>Nombre: {{ protectora.nombre }} </p>
+        <p>Correo electrónico: {{ protectora.correo_electronico }}</p>
+        <p>Teléfono: {{ protectora.telefono }}</p>
+        <p>Dirección: {{ protectora.direccion }}</p>
+        <p>Fecha de fundación: {{ protectora.fecha_fundacion|date:"d/m/Y" }}</p>
+    {% else %}
+        <h1>No se encontraron datos de la protectora.</h1>
+    {% endif %}
+</body>
+</html>
+
