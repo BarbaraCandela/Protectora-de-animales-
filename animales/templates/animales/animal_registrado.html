@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Animal registrado</title>
+</head>
+<body>
+   
+    <h1>Animal registrado</h1>
+    <p>Nombre: {{ animal.nombre }}</p>
+    <p>Especie: {{ animal.especie }}</p>
+    {% if animal.raza %}
+        <p>Raza: {{ animal.raza }}</p>
+    {% endif %}
+    {% if animal.edad %}
+        <p>Edad: {{ animal.edad }}</p>
+    {% endif %}
+    {% if animal.foto %}
+        <p>Foto: <img src="{{ animal.foto.url }}" alt="Foto de {{ animal.nombre }}" style="max-width: 250px; height: auto;"> </p>
+    {% endif %}
+    <p>Fecha de ingreso: {{ animal.fecha_ingreso|date:"d/m/Y" }}</p>
+    {% if animal.lugar %}
+        <p>Lugar: {{ animal.lugar }}</p>
+    {% endif %}
+    <p>Estado: {{ animal.estado }}</p>
+</body>
+</html>
+
+
+
