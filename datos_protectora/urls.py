@@ -1,0 +1,8 @@
+from django.urls import path
+from . import views
+
+app_name = "datos_protectora"
+
+urlpatterns = [
+    path("crear_datos_protectora/", views.crear_datos_protectora, name="crear_datos_protectora"),
+    ]   

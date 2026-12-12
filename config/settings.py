@@ -38,6 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'cuentas.apps.ProtectoraConfig',
+    'datos_protectora.apps.DatosProtectoraConfig',
+    
 ]
 
 MIDDLEWARE = [

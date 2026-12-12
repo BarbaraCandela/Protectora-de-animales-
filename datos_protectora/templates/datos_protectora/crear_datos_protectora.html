@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear ficha de datos de la protectora</title>
+</head>
+<body>
+    <h1>Crear ficha de datos de la protectora</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Crear ficha</button>
+    </form>
+</body>
+</html>
