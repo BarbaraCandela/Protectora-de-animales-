@@ -9,5 +9,7 @@ class Animal(models.Model):
     fecha_ingreso = models.DateField()
     lugar = models.CharField(max_length=100, blank=True)
     estado = models.CharField(max_length=50, default='En la protectora', choices=[('En la protectora', 'En la protectora'), ('Adoptado', 'Adoptado')])
+    activo = models.BooleanField(default=True)
+   
     def __str__(self):
         return f"{self.nombre} - {self.especie} - {self.raza} - {self.edad} - {self.estado} - {self.lugar}"

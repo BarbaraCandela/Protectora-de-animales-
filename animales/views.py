@@ -1,8 +1,9 @@
 from django.shortcuts import redirect, render, get_object_or_404
 from animales.models import Animal
-from cuentas.views import generar_contrasena
 from .forms import ActualizarAnimalForm, RegistrarAnimalForm
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
+from django.contrib import messages
 
 
 @login_required(login_url='pagina_inicial')
@@ -50,3 +51,12 @@ def actualizar_animal(request, animal_id):
         form = ActualizarAnimalForm(animal=animal)
 
     return render(request, "animales/actualizar_animal.html", {"form": form, "animal": animal})
+
+@login_required(login_url='pagina_inicial')
+@require_POST
+def dar_baja_ficha(request, animal_id):
+    animal = get_object_or_404(Animal, id=animal_id)
+    animal.activo = False
+    animal.save()
+    messages.success(request, f"La ficha del animal {animal.nombre} ha sido dada de baja.")
+    return redirect("animales:consultar_animales")
