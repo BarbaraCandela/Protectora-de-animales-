@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ficha del animal</title>
+</head>
+<body>
+    <h1>Ficha de {{ animal.nombre }}</h1>
+
+    <p><strong>Especie:</strong> {{ animal.especie }}</p>
+    <p><strong>Raza:</strong> {{ animal.raza|default:"No indicada" }}</p>
+    <p><strong>Edad:</strong> {{ animal.edad|default:"No indicada" }}</p>
+    <p><strong>Fecha de ingreso:</strong> {{ animal.fecha_ingreso|date:"d/m/Y" }}</p>
+    <p><strong>Lugar:</strong> {{ animal.lugar|default:"No indicado" }}</p>
+    <p><strong>Estado:</strong> {{ animal.estado }}</p>
+
+    {% if animal.foto %}
+        <p><strong>Foto:</strong></p>
+        <img src="{{ animal.foto.url }}" alt="Foto de {{ animal.nombre }}" width="250">
+    {% else %}
+        <p><strong>Foto:</strong> No hay una foto registrada.</p>
+    {% endif %}
+
+    <p><a href="{% url 'animales:actualizar_animal' animal.id %}">Actualizar ficha del animal</a></p>
+    <p><a href="{% url 'animales:consultar_animales' %}">Volver a la lista</a></p>
+</body>
+</html>

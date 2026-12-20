@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Fichas de animales</title>
+</head>
+<body>
+    <h1>Fichas de animales</h1>
+
+   {% if animales %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+            </tr>
+    </thead>
+    <tbody>
+        {% for animal in animales %}
+            <tr>
+                <td>
+                    <a href="{% url 'animales:ficha_animal' animal.id %}">
+                        {{ animal.nombre }}
+                    </a>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+    <p>No hay animales registrados.</p>
+{% endif %}
+</body>
+</html>

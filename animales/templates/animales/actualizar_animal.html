@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Actualizar datos del animal</title>
+</head>
+<body>
+    <h1>Actualizar ficha de {{ animal.nombre }}</h1>
+
+    {% if animal.foto %}
+        <p><strong>Foto actual:</strong></p>
+        <img src="{{ animal.foto.url }}" alt="Foto de {{ animal.nombre }}" width="250">
+    {% else %}
+        <p><strong>Foto actual:</strong> No hay una foto registrada.</p>
+    {% endif %}
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Actualizar</button>
+    </form>
+    <p><a href="{% url 'animales:ficha_animal' animal.id %}">Volver a la ficha del animal</a></p>
+</body>
+</html>
