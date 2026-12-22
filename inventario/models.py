@@ -3,7 +3,7 @@ from django.conf import settings
 from django.core.validators import MinValueValidator
 
 class Producto(models.Model):
-    nombre = models.CharField(max_length=100)
+    nombre = models.CharField(max_length=100,unique=True)
     existencias = models.PositiveIntegerField()
     stock_minimo = models.PositiveIntegerField()
     activo = models.BooleanField(default=True)
