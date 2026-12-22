@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'cuentas.apps.ProtectoraConfig',
     'datos_protectora.apps.DatosProtectoraConfig',
     'animales.apps.AnimalesConfig',
+    'inventario.apps.InventarioConfig',
     
 ]
 
