@@ -74,28 +74,33 @@
 </style>
 <body>
     <h1>Fichas de productos</h1>
+    {% if messages %}
+        {% for message in messages %}
+            <p class="mensaje">{{ message}}</p>
+        {% endfor%}
+    {% endif %}
 
-   {% if productos %}
-    <table>
-        <thead>
-            <tr>
-                <th>Nombre</th>
-            </tr>
-    </thead>
-    <tbody>
-        {% for producto in productos %}
-            <tr>
-                <td>
-                    <a href="{% url 'inventario:ficha_producto' producto.id %}">
-                        {{ producto.nombre }}
-                    </a>
-                </td>
-            </tr>
-        {% endfor %}
-    </tbody>
-</table>
-{% else %}
-    <p>No hay productos registrados.</p>
-{% endif %}
+    {% if productos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                </tr>
+        </thead>
+        <tbody>
+            {% for producto in productos %}
+                <tr>
+                    <td>
+                        <a href="{% url 'inventario:ficha_producto' producto.id %}">
+                            {{ producto.nombre }}
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+        </table>
+    {% else %}
+    <   p>No hay productos registrados.</p>
+    {% endif %}
 </body>
 </html>

@@ -5,6 +5,10 @@ from .models import Producto, Movimiento
 from .forms import ProductoForm, MovimientoForm
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
+from django.db import transaction
+from django.db.models import F
+from django.contrib import messages
+
 
 
 @user_passes_test(es_administrador, login_url="pagina_inicial")
@@ -30,6 +34,33 @@ def consultar_producto(request):
     productos = Producto.objects.all()
     return render(request, "inventario/consultar_producto.html", {"productos": productos})
 
+@login_required(login_url='pagina_inicial')
 def ficha_producto(request, producto_id):
     producto= get_object_or_404(Producto, id=producto_id)
     return render(request, "inventario/ficha_producto.html",{"producto":producto})
+
+@login_required(login_url='pagina_inicial')
+def registrar_entrada(request):
+    if request.method == "POST":
+        form = MovimientoForm(request.POST)
+        
+        if form.is_valid():
+            producto = form.cleaned_data["producto"]
+            cantidad = form.cleaned_data["cantidad"]
+            with transaction.atomic():
+                actualizados = Producto.objects.filter(id=producto.id, activo=True).update(
+                    existencias=F("existencias")+ cantidad)
+                
+                if actualizados:
+                    Movimiento.objects.create(producto=producto,
+                    tipo_movimiento=Movimiento.TipoMovimiento.ENTRADA,
+                    cantidad=cantidad, usuario=request.user,)
+                    
+            if actualizados:
+                messages.success(request, "Entrada registrada correctamente.")
+                return redirect("inventario:consultar_producto")
+            form.add_error("producto", "El producto ya no está activo.")
+    else:
+        form = MovimientoForm()
+            
+    return render(request, "inventario/registrar_entrada.html",{"form":form})
