@@ -10,7 +10,7 @@ class ProductoForm(forms.ModelForm):
 class MovimientoForm(forms.ModelForm):
     class Meta:
         model = Movimiento
-        fields = ['producto', 'cantidad']
+        fields = ['producto', 'tipo_movimiento', 'cantidad']
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs) 
         self.fields["producto"].queryset = Producto.objects.filter(activo=True)

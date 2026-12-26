@@ -40,27 +40,34 @@ def ficha_producto(request, producto_id):
     return render(request, "inventario/ficha_producto.html",{"producto":producto})
 
 @login_required(login_url='pagina_inicial')
-def registrar_entrada(request):
+def registrar_movimiento(request):
     if request.method == "POST":
         form = MovimientoForm(request.POST)
         
         if form.is_valid():
             producto = form.cleaned_data["producto"]
             cantidad = form.cleaned_data["cantidad"]
+            tipo = form.cleaned_data["tipo_movimiento"]
             with transaction.atomic():
-                actualizados = Producto.objects.filter(id=producto.id, activo=True).update(
-                    existencias=F("existencias")+ cantidad)
+                productos = Producto.objects.filter(id=producto.id, activo=True)
+                
+                if tipo == Movimiento.TipoMovimiento.ENTRADA:
+                    actualizados = productos.update(existencias=F("existencias") + cantidad)
+                
+                else:
+                    actualizados = productos.filter( existencias__gte= cantidad).update(
+                        existencias=F("existencias") - cantidad)
                 
                 if actualizados:
                     Movimiento.objects.create(producto=producto,
-                    tipo_movimiento=Movimiento.TipoMovimiento.ENTRADA,
+                    tipo_movimiento=tipo,
                     cantidad=cantidad, usuario=request.user,)
                     
             if actualizados:
-                messages.success(request, "Entrada registrada correctamente.")
+                messages.success(request, "Movimiento registrado correctamente.")
                 return redirect("inventario:consultar_producto")
-            form.add_error("producto", "El producto ya no está activo.")
+            form.add_error( None, "El producto ya no está activo o las existencias son insuficientes.")
     else:
         form = MovimientoForm()
             
-    return render(request, "inventario/registrar_entrada.html",{"form":form})
+    return render(request, "inventario/registrar_movimiento.html",{"form":form})
