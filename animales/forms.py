@@ -12,3 +12,4 @@ class AnimalForm(forms.ModelForm):
     class Meta:
         model = Animal
         fields = ['nombre', 'especie', 'raza', 'edad', 'foto', 'fecha_ingreso','lugar', 'estado']
+        widgets ={ "foto": forms.FileInput(attrs={"accept":"image/*"})}

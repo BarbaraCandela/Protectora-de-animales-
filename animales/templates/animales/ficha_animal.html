@@ -3,41 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <title>Ficha del animal</title>
+    <style>
+        body{
+                margin:0;
+                font-family: Arial, sans-serif;
+                color:#5b3b8c;
+                background-color: #f2f5f9;
+            }
+            
+            main{
+                width:95%;
+                max-width: 650px;
+                margin: 40px auto;
+            }
+
+            h1{
+                margin-bottom: 24px;
+                color:#5b3b8c;
+            }
+            button{
+                padding: 10px 16px;
+                color: white;
+                background-color: #6b4ca5;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+            }
+
+            button:hover{
+                background-color: #50367f;
+            }
+
+
+        
+        
+    </style>
 </head>
 <body>
-    <h1>Ficha de {{ animal.nombre }}</h1>
+    <main>
+        <h1>Ficha de {{ animal.nombre }}</h1>
 
-    <p><strong>Especie:</strong> {{ animal.especie }}</p>
-    <p><strong>Raza:</strong> {{ animal.raza|default:"No indicada" }}</p>
-    <p><strong>Edad:</strong> {{ animal.edad|default:"No indicada" }}</p>
-    <p><strong>Fecha de ingreso:</strong> {{ animal.fecha_ingreso|date:"d/m/Y" }}</p>
-    <p><strong>Lugar:</strong> {{ animal.lugar|default:"No indicado" }}</p>
-    <p><strong>Estado:</strong> {{ animal.estado }}</p>
+        <p><strong>Especie:</strong> {{ animal.especie }}</p>
+        <p><strong>Raza:</strong> {{ animal.raza|default:"No indicada" }}</p>
+        <p><strong>Edad:</strong> {{ animal.edad|default:"No indicada" }}</p>
+        <p><strong>Fecha de ingreso:</strong> {{ animal.fecha_ingreso|date:"d/m/Y" }}</p>
+        <p><strong>Lugar:</strong> {{ animal.lugar|default:"No indicado" }}</p>
+        <p><strong>Estado:</strong> {{ animal.estado }}</p>
 
-    {% if animal.foto %}
-        <p><strong>Foto:</strong></p>
-        <img src="{{ animal.foto.url }}" alt="Foto de {{ animal.nombre }}" width="250">
-    {% else %}
-        <p><strong>Foto:</strong> No hay una foto registrada.</p>
-    {% endif %}
-    <p><strong>Activo:</strong> {{ animal.activo|yesno:"Sí,No" }}</p>
+        {% if animal.foto %}
+            <p><strong>Foto:</strong></p>
+            <img src="{{ animal.foto.url }}" alt="Foto de {{ animal.nombre }}" width="250">
+        {% else %}
+            <p><strong>Foto:</strong> No hay una foto registrada.</p>
+        {% endif %}
+        <p><strong>Activo:</strong> {{ animal.activo|yesno:"Sí,No" }}</p>
 
     
-    {% if animal.activo %}
-    <form method="post" action="{% url 'animales:dar_baja_ficha' animal.id %}" style="margin-top: 10px;">
-        {% csrf_token %}
-        <button type="submit">Dar de baja ficha del animal</button>
-    </form>
-        {% else %}
-        <p>La ficha de este animal está dada de baja.</p>
-    {% endif %}        
-    <form method="get" action="{% url 'animales:actualizar_animal' animal.id %}" style="margin-top: 10px;">
-        <button type="submit">Actualizar ficha del animal</button>
-    </form>
+        {% if animal.activo %}
+        <form method="post" action="{% url 'animales:dar_baja_ficha' animal.id %}" style="margin-top: 10px;">
+            {% csrf_token %}
+            <button type="submit">Dar de baja ficha del animal</button>
+        </form>
+            {% else %}
+            <p>La ficha de este animal está dada de baja.</p>
+        {% endif %}        
+        <form method="get" action="{% url 'animales:actualizar_animal' animal.id %}" style="margin-top: 10px;">
+            <button type="submit">Actualizar ficha del animal</button>
+        </form>
 
-    <form method="get" action="{% url 'animales:consultar_animales' %}" style="margin-top: 10px;">
-        <button type="submit">Volver a la lista de animales</button>       
+        <form method="get" action="{% url 'animales:consultar_animales' %}" style="margin-top: 10px;">
+            <button type="submit">Volver a la lista de animales</button>       
 
-    </form>
+        </form>
+    </main>
 </body>
 </html>

@@ -3,28 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <title>Animal registrado</title>
+    <style>
+     body{
+                margin:0;
+                font-family: Arial, sans-serif;
+                color:#5b3b8c;
+                background-color: #f2f5f9;
+            }
+            
+            main{
+                width:95%;
+                max-width: 650px;
+                margin: 40px auto;
+            }
+
+            h1{
+                margin-bottom: 24px;
+                color:#5b3b8c;
+            }
+           
+            .datos-animal p{
+                padding-bottom: 12px;
+                border-bottom: 1px solid;
+                color: purple;
+
+            }
+
+    </style>
 </head>
 <body>
-   
-    <h1>Animal registrado</h1>
-    <p>Nombre: {{ animal.nombre }}</p>
-    <p>Especie: {{ animal.especie }}</p>
-    {% if animal.raza %}
-        <p>Raza: {{ animal.raza }}</p>
-    {% endif %}
-    {% if animal.edad %}
-        <p>Edad: {{ animal.edad }}</p>
-    {% endif %}
-    {% if animal.foto %}
-        <p>Foto: <img src="{{ animal.foto.url }}" alt="Foto de {{ animal.nombre }}" style="max-width: 250px; height: auto;"> </p>
-    {% endif %}
-    <p>Fecha de ingreso: {{ animal.fecha_ingreso|date:"d/m/Y" }}</p>
-    {% if animal.lugar %}
-        <p>Lugar: {{ animal.lugar }}</p>
-    {% endif %}
-    <p>Estado: {{ animal.estado }}</p>
+    <main>
+        <h1>Animal registrado</h1>
+        <div class="datos-animal">
+           <p><strong>Nombre:</strong> {{ animal.nombre }}</p>
+            <p><strong>Especie:</strong> {{ animal.especie }}</p>
+            {% if animal.raza %}
+                <p><strong>Raza:</strong> {{ animal.raza }}</p>
+            {% endif %}
+            {% if animal.edad %}
+                <p><strong>Edad:</strong> {{ animal.edad }}</p>
+            {% endif %}
+            {% if animal.foto %}
+                <p><strong>Foto: </strong> <img src="{{ animal.foto.url }}" alt="Foto de {{ animal.nombre }}" style="max-width: 250px; height: auto;"> </p>
+            {% endif %}
+            <p><strong>Fecha de ingreso:</strong> {{ animal.fecha_ingreso|date:"d/m/Y" }}</p>
+            {% if animal.lugar %}
+                <p><strong>Lugar:</strong> {{ animal.lugar }}</p>
+            {% endif %}
+            <p><strong>Estado:</strong> {{ animal.estado }}</p> 
+        </div>
+    </main>
 </body>
 </html>
+    
+   
+    
 
 
 

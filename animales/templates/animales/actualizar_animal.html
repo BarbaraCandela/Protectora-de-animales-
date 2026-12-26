@@ -4,20 +4,60 @@
     <meta charset="UTF-8">
     <title>Actualizar datos del animal</title>
 </head>
-<body>
-    <h1>Actualizar ficha de {{ animal.nombre }}</h1>
+   <style>
+        body{
+                margin:center;
+                font-family: Arial, sans-serif;
+                color:#5b3b8c;
+                background-color: #f2f5f9;
+            }
+            
+            main{
+                width:95%;
+                max-width: 1100px;
+                margin: 40px auto;
+            }
 
-    {% if animal.foto %}
-        <p><strong>Foto actual:</strong></p>
-        <img src="{{ animal.foto.url }}" alt="Foto de {{ animal.nombre }}" width="250">
-    {% else %}
-        <p><strong>Foto actual:</strong> No hay una foto registrada.</p>
-    {% endif %}
-    <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Actualizar</button>
-    </form>
-    <p><a href="{% url 'animales:ficha_animal' animal.id %}">Volver a la ficha del animal</a></p>
+            h1{
+                margin-bottom: 24px;
+                color:#5b3b8c;
+            }
+
+
+            button{
+                padding: 10px 16px;
+                color: white;
+                background-color: #6b4ca5;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+            }
+
+            button:hover{
+                background-color: #50367f;
+            }
+            form + form{
+                margin-top: 15px;
+            }
+
+    </style>
+<body>
+    <main>
+        <h1>Actualizar ficha de {{ animal.nombre }}</h1>
+
+        {% if animal.foto %}
+            <p><strong>Foto actual:</strong></p>
+            <img src="{{ animal.foto.url }}" alt="Foto de {{ animal.nombre }}" width="250">
+        {% else %}
+            <p><strong>Foto actual:</strong> No hay una foto registrada.</p>
+        {% endif %}
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Actualizar</button>
+        </form>
+        <form method="get" action=ficha_animal.html>
+            <button type="submit"> Volver a la consulta de fichas</button>
+    </main>
 </body>
 </html>
