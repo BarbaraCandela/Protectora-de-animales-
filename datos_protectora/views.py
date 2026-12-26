@@ -10,7 +10,7 @@ from django.contrib.auth.decorators import login_required
 
 @user_passes_test(es_administrador, login_url='pagina_inicial')
 def crear_datos_protectora(request):
-    if DatosProtectora.objects.exists():
+    if request.method == 'POST' and DatosProtectora.objects.exists():
         return redirect('datos_protectora:consultar_datos_protectora')
     
     if request.method == 'POST':

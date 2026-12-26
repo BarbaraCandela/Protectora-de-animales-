@@ -1,22 +1,57 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Ficha de datos de la protectora</title>
+    <title>Ficha de la protectora</title>
+    <style>
+        body{
+                margin:0;
+                font-family: Arial, sans-serif;
+                color:#5b3b8c;
+                background-color: #f2f5f9;
+            }
+            
+            main{
+                width:95%;
+                max-width: 650px;
+                margin: 40px auto;
+            }
+
+            h1{
+                margin-bottom: 24px;
+                color:#5b3b8c;
+            }
+            button {
+                padding: 10px 16px;
+                color: white;
+                background-color: #6b4ca5;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+            }
+
+            button:hover {
+                background-color: #50367f;
+            }
+    </style>
 </head>
 <body>
-    {% if protectora %}
-        <h1>Ficha de datos de la protectora</h1>
-        <p>Nombre: {{ protectora.nombre }} </p>
-        <p>Correo electrónico: {{ protectora.correo_electronico }}</p>
-        <p>Teléfono: {{ protectora.telefono }}</p>
-        <p>Dirección: {{ protectora.direccion }}</p>
-        <p>Fecha de fundación: {{ protectora.fecha_fundacion|date:"d/m/Y" }}</p>
-    {% else %}
-        <h1>No se encontraron datos de la protectora.</h1>
-    {% endif %}
-    <a href="{% url 'datos_protectora:actualizar_datos_protectora' %}">Actualizar datos de la protectora</a>
-
+    <main>
+        {% if protectora %}
+            <h1>Ficha de datos de la protectora</h1>
+            <p><strong>Nombre:</strong> {{ protectora.nombre}}</p>
+            <p><strong>Correo electrónico:</strong> {{ protectora.correo_electronico }}</p>
+            <p><strong>Teléfono:</strong> {{ protectora.telefono }}</p>
+            <p><strong>Dirección:</strong> {{ protectora.direccion }}</p>
+            <p><strong>Fecha de fundación:</strong> {{ protectora.fecha_fundacion }}</p>
+        {% else %}
+            <h1>No se encontraron datos de la protectora.</h1>
+        {% endif %}
+        <form method ="get" action="{% url 'datos_protectora:actualizar_datos_protectora' %}">
+            <button type="submit">Actualizar datos</button>
+        </form>
+    </main>
 </body>
 </html>
 

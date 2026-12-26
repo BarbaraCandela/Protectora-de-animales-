@@ -1,6 +1,37 @@
-<h1>Ficha de datos de la protectora creada</h1>
-<p>Nombre: {{ nombre }} </p>
-<p>Correo electrónico: {{ correo_electronico }}</p>
-<p>Teléfono: {{ telefono }}</p>
-<p>Dirección: {{ direccion }}</p>
-<p>Fecha de fundación: {{ fecha_fundacion }}</p>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ficha de la protectora</title>
+    <style>
+        body{
+                margin:0;
+                font-family: Arial, sans-serif;
+                color:#5b3b8c;
+                background-color: #f2f5f9;
+            }
+            
+            main{
+                width:95%;
+                max-width: 650px;
+                margin: 40px auto;
+            }
+
+            h1{
+                margin-bottom: 24px;
+                color:#5b3b8c;
+            }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Ficha de datos de la protectora creada</h1>
+        <p><strong>Nombre:</strong> {{ nombre}}</p>
+        <p><strong>Correo electrónico:</strong> {{ correo_electronico }}</p>
+        <p><strong>Teléfono:</strong> {{ telefono }}</p>
+        <p><strong>Dirección:</strong> {{ direccion }}</p>
+        <p><strong>Fecha de fundación:</strong> {{ fecha_fundacion }}</p>
+        <p><strong>Estado:</strong> {{ animal.estado }}</p>
+    </main>
+</body>
+
