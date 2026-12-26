@@ -4,9 +4,56 @@
     <meta charset="UTF-8">
     <title>Ficha del producto</title>
 </head>
-<body>
-    <h1>Ficha de {{ producto.nombre }}</h1>
+<style>
+        body{
+            font-family: Arial, sans-serif;
+            color: #5b3b8c;
+            background-color: #f2f5f9;
+        }
 
-    <p><strong>Existencias:</strong> {{ producto.existencias}}</p>
-    <p><strong>Stock mínimo:</strong> {{ producto.stock_minimo }}</p>
-    <p><strong>Activo:</strong> {{ producto.activo|yesno:"Sí,No" }}</p>
+        
+        main{
+            width:90%;
+            max-width: 1050px;
+            margin: 40px auto;
+        }
+        h1 {
+            color: #5b3b8c;
+            margin-bottom: 25px;
+        }
+
+        .dato {
+            padding: 14px 0;
+            margin: 0;
+            border-bottom: 1px solid #e6e0ed;
+            color: #40364d;
+        }
+
+        .dato strong {
+            color: #5b3b8c;
+        }
+
+        button{
+            padding: 10px 16px;
+            color: white;
+            background-color: #6b4ca5;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        
+        button:hover{
+            background-color: #50367f;
+        }
+</style>
+<body>
+    <main>
+        <h1>Ficha de {{ producto.nombre }}</h1>
+
+        <p class="dato"><strong>Existencias:</strong> {{ producto.existencias}}</p>
+        <p class="dato"><strong>Stock mínimo:</strong> {{ producto.stock_minimo }}</p>
+        <p class="dato"><strong>Activo:</strong> {{ producto.activo|yesno:"Sí,No" }}</p>
+    </main>
+</body>
+</html>
