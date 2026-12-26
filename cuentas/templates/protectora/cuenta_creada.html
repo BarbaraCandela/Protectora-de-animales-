@@ -1,4 +1,61 @@
-<h1>Cuenta creada</h1>
-<p>Nombre: {{ nombre }} {{ apellidos }}</p>
-<p>Nombre de usuario: {{ nombre_usuario }}</p>
-<p>Contraseña inicial: {{ contrasena_inicial }}</p>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuenta creada</title>
+
+    <style>
+        body{
+                margin:0;
+                font-family: Arial, sans-serif;
+                color:#5b3b8c;
+                background-color: #f2f5f9;
+            }
+            
+            main{
+                width:95%;
+                max-width: 650px;
+                margin: 40px auto;
+            }
+
+            h1{
+                margin-bottom: 24px;
+                color:#5b3b8c;
+            }
+
+            table{
+                width: 100%;
+                border-collapse: collapse;
+                background-color: white;
+            }
+
+            th{
+                width: 35%;
+                background-color: #f3eef9;
+            }
+
+            td{
+                background-color: white;
+            }
+
+            th,td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e6e0ed;
+            }
+
+        
+        
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Cuenta creada</h1>
+        <p><strong>Nombre:</strong> {{ nombre }} {{ apellidos }}</p>
+        <p><strong>Usuario:</strong> {{ nombre_usuario }}</p>
+        <p><strong>Contraseña inicial:</strong> {{ contrasena_inicial }}</p>
+    </main>  
+</body>
+</html>   
+            

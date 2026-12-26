@@ -1,12 +1,138 @@
-<h1>Has iniciado sesión</h1>
-<p>Bienvenida al sistema de la protectora.</p>
-{% if puede_crear_cuenta %}
-    <p><a href="{% url 'crear_cuenta' %}">Crear cuenta</a></p>
-    <p><a href="{% url 'consultar_cuentas' %}">Consultar y actualizar cuentas</a></p>
-    <p><a href="{% url 'datos_protectora:crear_datos_protectora' %}">Crear ficha de datos de la protectora</a></p>
-    <p><a href="{% url 'inventario:crear_producto' %}">Registrar producto</a></p>  
-    {% endif %}    
- <p><a href="{% url 'datos_protectora:consultar_datos_protectora' %}">Consultar y actualizar ficha de datos de la protectora</a></p>
- <p><a href="{% url 'animales:registrar_animal' %}">Registrar animal</a></p>  
- <p><a href="{% url 'animales:consultar_animales' %}">Consultar animales</a></p>  
- <p><a href="{% url 'inventario:consultar_producto' %}">Consultar productos</a></p>  
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UFT-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Inicio | Protectora</title>
+
+        <style>
+            body{
+                margin:0;
+                font-family: Arial, sans-serif;
+                color:#5b3b8c;
+                background: color #f2f5f9;
+            }
+            
+            main{
+                width:90%;
+                max-width: 1050px;
+                margin: 40px auto;
+            }
+
+            header{
+                margin-bottom: 28px;
+            }
+
+            header h1{
+                margin-bottom: 8px;
+                color:#5b3b8c;
+            }
+
+            header p{
+                margin-top: 0;
+                color:#76658c;
+            }
+
+            .panel{
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .tarjeta{
+                padding: 22px;
+                background-color: white;
+                border: 1px solid #dce4e9;
+                border-radius: 12px;
+            }
+
+            .tarjeta h2{
+                margin-top: 0;
+                color: #5b3b8c;
+            }
+
+            .enlaces{
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-top: 18px;
+            }
+
+            .enlaces a{
+                display: inline-block;
+                padding: 10px 14px;
+                color: white;
+                background-color: #6b4ca5;
+                border-radius: 7px;
+                text-decoration: none;
+            }
+
+            .enlaces a:hover{
+                background-color: #50367f;
+            }
+
+        </style>
+    </head>
+
+    <body>
+        <main>
+            <header>
+                <h1>Página principal</h1>
+                <p>Selecciona una opción para continuar</p>
+            </header>
+            <div class="panel">
+            {% if puede_crear_cuenta %}
+            <section class="tarjeta">
+                <h2>Cuentas</h2>
+                <p>Administra las cuentas y sus permisos</p>
+
+                <div class="enlaces">
+                    <a href="{% url 'crear_cuenta' %}">Crear cuenta</a>
+                    <a href="{% url 'consultar_cuentas' %}">Consultar y actualizar cuentas</a>
+                </div>
+            </section>
+            {% endif %}
+
+            <section class="tarjeta">
+                <h2>Animales</h2>
+                <p>Registra animales y consulta sus fichas</p>
+
+                <div class="enlaces">
+                    <a href="{% url 'animales:registrar_animal' %}">Registrar animal</a> 
+                    <a href="{% url 'animales:consultar_animales' %}">Consultar animales</a>
+                </div>            
+            </section>
+
+            
+            <section class="tarjeta">
+                <h2>Datos de la protectora</h2>
+                <p>Consulta y gestiona la ficha de la protectora.</p>
+                
+                <div class="enlaces">
+                    {% if puede_crear_cuenta %}
+                        <a href="{% url 'datos_protectora:crear_datos_protectora' %}">Crear ficha </a>
+                    {% endif %}
+                    <a href="{% url 'datos_protectora:consultar_datos_protectora' %}">Consultar ficha </a>
+                    
+                </div>
+            </section>
+
+            <section class="tarjeta">
+                <h2>Inventario</h2>
+                <p>Consulta los productos y gestiona sus existencias</p>
+                
+                <div class="enlaces">
+                    {% if puede_crear_cuenta %}
+                        <a href="{% url 'inventario:crear_producto' %}">Registrar producto</a>
+                        <a href="{% url 'inventario:consultar_producto' %}">Consultar productos</a> 
+
+                    {% endif %}
+                    
+                </div>
+            </section>
+            
+            </div>
+        </main>
+    </body>
+</html>
+

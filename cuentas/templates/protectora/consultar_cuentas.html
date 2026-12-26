@@ -2,7 +2,108 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cuentas del personal</title>
+
+    <style>
+        body{
+                margin:0;
+                font-family: Arial, sans-serif;
+                color:#5b3b8c;
+                background-color: #f2f5f9;
+            }
+            
+            main{
+                width:95%;
+                max-width: 1100px;
+                margin: 40px auto;
+            }
+
+            h1{
+                margin-bottom: 24px;
+                color:#5b3b8c;
+            }
+
+            table{
+                width: 100%;
+                border-collapse: collapse;
+                background-color: white;
+            }
+
+            th, td{
+                padding: 14px 16px;
+                text-align: left;
+                border-bottom: 1px solid #e6e0ed;
+            }
+
+            thead{
+                color:white;
+                background-color: #6b4ca5;
+            }
+
+            tbody tr:nth-child(even){
+                background-color: #faf8fc;
+            }
+
+             tbody tr:hover(){
+                background-color: #f0eafa;
+            }
+
+            td a{
+                margin-right: 10px;
+                color: #5b3b8c;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            td a:hover(){
+                text-decoration: underline;
+            }
+
+            .estado{
+                display: inline-block;
+                padding: 5px 10px;
+                border-radius: 12 px;
+                font-weight: bold;
+            }
+
+            .activa{
+                color: #5b3b8c;
+                
+            }
+
+            .inactiva{
+                color: #756b83;
+        
+            }
+
+            .acciones{
+                text-align: center;
+            }
+
+            .acciones a{
+                display: inline-block;
+                margin: 4px;
+                padding: 8px 12px;
+                color: #5b3b8c;
+                background-color: #f3eef9;
+                border: #6b4ca5;
+                border-radius: 6px;
+                font-weight: bold;
+                text-decoration: none;
+    
+            }
+
+            .acciones a:hover{
+                background-color: #e9def5;
+            }
+
+            .columna-estado{
+                text-align: center;
+            }
+
+        
+    </style>
 </head>
 <body>
     <h1>Cuentas del personal</h1>
@@ -14,9 +115,9 @@
                 <th>Nombre</th>
                 <th>Usuario</th>
                 <th>Perfil</th>
-                <th>Estado</th>
-                <th>Ficha</th>
-                <th>Actualizar cuenta</th>
+                <th class="columna-estado">Estado</th>
+                <th class='acciones'>Acciones</th>
+            
             </tr>
         </thead>
         <tbody>
@@ -25,19 +126,19 @@
                     <td>{{ perfil.usuario.first_name }} {{ perfil.usuario.last_name }}</td>
                     <td>{{ perfil.usuario.username }}</td>
                     <td>{{ perfil.get_rol_display }}</td>
-                    <td>
-                        <a href="{% url 'detalle_cuenta' perfil.id %}">Ver ficha</a>
-                    </td>
-                    <td>
-                        <a href="{% url 'actualizar_cuenta' perfil.id %}">Actualizar</a>
-                    </td>
-                    <td>
+                    <td class="columna-estado">
                         {% if perfil.usuario.is_active %}
-                            Activa
+                            <span class="estado activa">Activa</span>
                         {% else %}
-                            Inactiva
+                            <span class="estado inactiva">Inactiva</span>
+
                         {% endif %}
                     </td>
+                    <td class="acciones">
+                        <a href="{% url 'detalle_cuenta' perfil.id %}">Ver ficha</a>
+                        <a href="{% url 'actualizar_cuenta' perfil.id %}">Actualizar</a>
+                    </td>
+                    
                 </tr>
             {% endfor %}
         </tbody>
