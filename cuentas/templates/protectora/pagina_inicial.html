@@ -124,9 +124,9 @@
                 <div class="enlaces">
                     {% if puede_crear_cuenta %}
                         <a href="{% url 'inventario:crear_producto' %}">Registrar producto</a>
+                    {% endif %}    
                         <a href="{% url 'inventario:consultar_producto' %}">Consultar productos</a> 
                         <a href="{% url 'inventario:registrar_movimiento' %}">Registrar movimiento</a>
-                    {% endif %}
                     
                 </div>
             </section>

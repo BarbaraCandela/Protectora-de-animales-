@@ -8,6 +8,8 @@ from django.shortcuts import get_object_or_404
 from django.db import transaction
 from django.db.models import F
 from django.contrib import messages
+from django.views.decorators.http import require_POST
+from cuentas.views import es_administrador
 
 
 
@@ -37,7 +39,7 @@ def consultar_producto(request):
 @login_required(login_url='pagina_inicial')
 def ficha_producto(request, producto_id):
     producto= get_object_or_404(Producto, id=producto_id)
-    return render(request, "inventario/ficha_producto.html",{"producto":producto})
+    return render(request, "inventario/ficha_producto.html",{"producto":producto, "es_administrador": es_administrador(request.user)})
 
 @login_required(login_url='pagina_inicial')
 def registrar_movimiento(request):
@@ -84,3 +86,21 @@ def actualizar_producto(request, producto_id):
         form = ActualizarProductoForm(instance=producto)
 
     return render(request, "inventario/actualizar_producto.html", {"form": form, "producto": producto})
+
+
+@user_passes_test(es_administrador, login_url='pagina_inicial')
+@require_POST
+def dar_baja_producto(request, producto_id):
+    producto = get_object_or_404(Producto, id=producto_id)
+    producto.activo = False
+    producto.save()
+    messages.success(request, f"La ficha del producto {producto.nombre} ha sido dada de baja.")
+    return redirect("inventario:consultar_producto")
+
+@user_passes_test(es_administrador, login_url='pagina_inicial')
+def dar_alta_producto(request, producto_id):
+    producto = get_object_or_404(Producto, id=producto_id)
+    producto.activo = True
+    producto.save()
+    messages.success(request, f"La ficha del producto {producto.nombre} ha sido dada de alta.")
+    return redirect("inventario:ficha_producto", producto_id=producto.id)

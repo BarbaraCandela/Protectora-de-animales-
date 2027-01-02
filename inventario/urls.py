@@ -8,4 +8,6 @@ urlpatterns = [
     path("ficha/<int:producto_id>/", views.ficha_producto, name='ficha_producto'),
     path("registrar_movimiento/", views.registrar_movimiento, name="registrar_movimiento"),
     path("actualizar/<int:producto_id>/", views.actualizar_producto, name="actualizar_producto"),
+    path("dar_baja/<int:producto_id>/", views.dar_baja_producto, name="dar_baja_producto"),
+    path("dar_alta/<int:producto_id>/", views.dar_alta_producto, name="dar_alta_producto"),
 ]
