@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Actualizar producto</title>
+</head>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            color: #5b3b8c;
+            background-color: #f2f5f9;
+        }
+
+        
+        main{
+            width:90%;
+            max-width: 1050px;
+            margin: 40px auto;
+        }
+
+        form p{
+            margin-bottom: 18px;
+        }
+
+        form p label{
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        form p input, form p select{
+            box-sizing: border-box;
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #c9bfd8;
+            border-radius: 6px;
+
+        }
+
+        button{
+            padding: 10px 16px;
+            color: white;
+            background-color: #6b4ca5;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background-color: #50367f;
+        }
+        
+    </style>
+</head>
+<body>
+    <h1>Actualizar producto</h1>
+    <section> 
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Actualizar</button>
+        </form> 
+    </section>
+</body>
+</html>

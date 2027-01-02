@@ -2,7 +2,7 @@ from django.shortcuts import render,redirect
 from django.contrib.auth.decorators import user_passes_test
 from cuentas.views import es_administrador
 from .models import Producto, Movimiento
-from .forms import ProductoForm, MovimientoForm
+from .forms import ProductoForm, MovimientoForm, ActualizarProductoForm
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
 from django.db import transaction
@@ -66,8 +66,21 @@ def registrar_movimiento(request):
             if actualizados:
                 messages.success(request, "Movimiento registrado correctamente.")
                 return redirect("inventario:consultar_producto")
-            form.add_error( None, "El producto ya no está activo o las existencias son insuficientes.")
+            form.add_error( None, "Las existencias son insuficientes.")
     else:
         form = MovimientoForm()
             
     return render(request, "inventario/registrar_movimiento.html",{"form":form})
+
+@user_passes_test(es_administrador, login_url='pagina_inicial')
+def actualizar_producto(request, producto_id):
+    producto = get_object_or_404(Producto, id=producto_id)
+    if request.method == "POST":
+        form = ActualizarProductoForm(request.POST, instance=producto)
+        if form.is_valid():
+            form.save()
+            return redirect("inventario:ficha_producto", producto_id=producto.id)
+    else:
+        form = ActualizarProductoForm(instance=producto)
+
+    return render(request, "inventario/actualizar_producto.html", {"form": form, "producto": producto})
