@@ -7,6 +7,12 @@ class Producto(models.Model):
     existencias = models.PositiveIntegerField()
     stock_minimo = models.PositiveIntegerField()
     activo = models.BooleanField(default=True)
+    
+    @property
+    def stock_bajo(self):
+        return self.activo and self.existencias <= self.stock_minimo
+
+
     def __str__(self):
         return self.nombre
 

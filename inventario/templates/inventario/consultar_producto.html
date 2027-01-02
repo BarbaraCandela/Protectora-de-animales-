@@ -57,7 +57,7 @@
                 background-color: #faf8fc;
             }
 
-             tbody tr:hover(){
+             tbody tr:hover{
                 background-color: #f0eafa;
             }
 
@@ -68,8 +68,18 @@
                 text-decoration: underline;
             }
 
-            td a:hover(){
+            td a:hover{
                 text-decoration: underline;
+            }
+
+            .aviso-stock{
+                background-color: #fff3cd;
+                color: #856404;
+                border-left: 4px solid #ffc107;
+                padding: 6px 12px;
+                border-radius: 6px;
+                font-weight: bold;
+                display: inline-block;
             }
 </style>
 <body>
@@ -85,6 +95,7 @@
             <thead>
                 <tr>
                     <th>Nombre</th>
+                    <th>Aviso de stock</th>
                 </tr>
         </thead>
         <tbody>
@@ -95,12 +106,18 @@
                             {{ producto.nombre }}
                         </a>
                     </td>
+
+                    <td>
+                        {% if producto.stock_bajo %}
+                            <span class="aviso-stock">Stock bajo</span>
+                        {% endif %}
+                    </td>
                 </tr>
             {% endfor %}
         </tbody>
         </table>
     {% else %}
-    <   p>No hay productos registrados.</p>
+    <p>No hay productos registrados.</p>
     {% endif %}
 </body>
 </html>

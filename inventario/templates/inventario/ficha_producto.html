@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Ficha del producto</title>
-</head>
-<style>
+    <style>
         body{
             font-family: Arial, sans-serif;
             color: #5b3b8c;
@@ -46,7 +45,17 @@
         button:hover{
             background-color: #50367f;
         }
-</style>
+
+        .aviso-stock {
+            background-color: #fff3cd;
+            color: #856404;
+            border-left: 4px solid #ffc107;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+    </style>
+</head>
 <body>
     <main>
         <h1>Ficha de {{ producto.nombre }}</h1>
@@ -54,6 +63,9 @@
         <p class="dato"><strong>Existencias:</strong> {{ producto.existencias}}</p>
         <p class="dato"><strong>Stock mínimo:</strong> {{ producto.stock_minimo }}</p>
         <p class="dato"><strong>Activo:</strong> {{ producto.activo|yesno:"Sí,No" }}</p>
+        {% if producto.stock_bajo %}
+            <p class="aviso-stock"><strong>Advertencia:</strong> El producto está por debajo del stock mínimo.</p>
+        {% endif %}
 
 
         {% if producto.activo and es_administrador %}
